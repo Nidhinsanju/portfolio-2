@@ -35,7 +35,7 @@ export const linkedin = {
     "Full Stack Developer with 2.7+ years of experience building web and mobile apps with React, Next.js, React Native and TypeScript, plus backend APIs in Node.js and Express. I've worked on a Shopify-based booking and checkout platform, admin panels, a news app's backend and a Visitor Management System, and I'm comfortable with Redux Toolkit, custom hooks, RBAC, Core Web Vitals and CI/CD on AWS Amplify.",
   experience: [
     {
-      role: "Software Engineer (prev. Frontend Developer)",
+      role: "Software Engineer",
       company: "Boolean & Beyond",
       period: "Jan 2025 — Present",
       text: "Built a Next.js + Sanity marketing site with CI/CD that cut developer dependency by 70%, co-developed a headless Shopify booking platform, developed the Aggrow B2B trading app in React Native, and cut repeat API calls by 60%.",
@@ -107,9 +107,9 @@ export const groups: Group[] = [
     id: "boolean-and-beyond",
     name: "Boolean & Beyond",
     kind: "work",
-    role: "Software Engineer (prev. Frontend Developer)",
+    role: "Software Engineer",
     period: "Jan 2025 — Present",
-    blurb: "Client platforms in Next.js, React Native, Shopify and Sanity, plus a Node.js backend.",
+    blurb: "Web and mobile projects in Next.js, React, React Native, Shopify and Sanity, plus backend REST APIs in Node.js.",
   },
   {
     id: "sumadhura-infracon",
@@ -166,9 +166,9 @@ export const projects: Project[] = [
     year: "Boolean & Beyond",
     kind: "Headless e-commerce",
     summary: "A headless self-storage booking platform where customers pick a unit size, see live pricing and book in under 5 minutes.",
-    problem: "Booking a storage unit needed live pricing, VAT, discounts and volume pricing, all managed by a non-technical team.",
+    problem: "Customers needed to pick a storage unit size, see live pricing and book online, with VAT, discounts and volume pricing managed in Shopify.",
     approach: "Co-developed the platform with Next.js, TypeScript and the Shopify Storefront GraphQL API, with VAT, discounts and volume pricing managed in Shopify.",
-    outcome: "Customers book a unit in under 5 minutes, and pricing rules are changed in Shopify without a deploy.",
+    outcome: "Customers pick a unit size, see live pricing and book in under 5 minutes.",
     stack: ["Next.js", "TypeScript", "Shopify Storefront API", "GraphQL"],
     links: {},
     theme: { bg: "#fff4e0", ink: "#1b1b1b", accent: "#ff5a1f", font: "grotesk", style: "brutal" },
@@ -181,9 +181,9 @@ export const projects: Project[] = [
     year: "Boolean & Beyond",
     kind: "B2B commodity trading · Android & iOS",
     summary: "A B2B commodity-trading app for Android and iOS, with a dashboard for channel partners.",
-    problem: "Commodity trading between businesses needed a mobile app for traders and a separate dashboard for channel partners.",
-    approach: "Developed the trading app in React Native for Android and iOS, built the channel-partner dashboard in React, and defined the API contracts with the backend team.",
-    outcome: "One React Native codebase serves both Android and iOS, and channel partners work from their own React dashboard.",
+    problem: "A B2B commodity-trading business needed an app on Android and iOS, and a dashboard for its channel partners.",
+    approach: "Developed the Aggrow app in React Native for Android and iOS and its channel-partner dashboard in React, and defined the API contracts with the backend team.",
+    outcome: "Aggrow on Android and iOS, a React dashboard for channel partners, and API contracts agreed with the backend team.",
     stack: ["React Native", "React", "Android", "iOS"],
     links: {},
     theme: { bg: "#f3f1e7", ink: "#1d2a1a", accent: "#3f7d20", font: "grotesk", style: "editorial" },
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     year: "Boolean & Beyond",
     kind: "Marketing website · CMS",
     summary: "The marketing website for a Netherlands-based storage company, built with Next.js and Sanity CMS.",
-    problem: "Editors needed to publish pages without waiting on a developer or a deploy, and the site had to be fast and easy to find in search.",
+    problem: "Editors needed to publish without a deploy, and the site needed strong Core Web Vitals and SEO.",
     approach: "Built it with Next.js and Sanity CMS, using catch-all dynamic routes so editors publish without a deploy, and CI/CD on Bitbucket Pipelines and AWS Amplify. Improved Core Web Vitals and SEO with Lighthouse, PageSpeed Insights and Screaming Frog, and set up Google Tag Manager to track the booking funnel.",
     outcome: "Developer dependency cut by 70%, and repeat Sanity API calls cut by 60% with Next.js Data Cache.",
     stack: ["Next.js", "Sanity CMS", "AWS Amplify", "Bitbucket Pipelines", "Google Tag Manager"],
@@ -211,8 +211,8 @@ export const projects: Project[] = [
     year: "Boolean & Beyond",
     kind: "React admin panel",
     summary: "A React admin platform, maintained and extended with reusable components and custom CRUD hooks.",
-    problem: "Search sent a request on every keystroke, and slow responses could arrive late and show stale results.",
-    approach: "Built reusable components and custom CRUD hooks, and added debounced search that cancels outdated requests with AbortController.",
+    problem: "The admin platform needed new features, and its search needed fewer API calls and no stale results.",
+    approach: "Maintained and extended the platform with reusable components and custom CRUD hooks, and added debounced search with AbortController.",
     outcome: "About 40% fewer API calls, and no more stale search results.",
     stack: ["React", "Custom hooks", "AbortController"],
     links: {},
@@ -225,10 +225,10 @@ export const projects: Project[] = [
     name: "News App Backend",
     year: "Boolean & Beyond",
     kind: "REST API",
-    summary: "Backend REST APIs for a news app, built on Node.js, Express and MySQL.",
+    summary: "Maintained and added features to a news app's backend REST APIs, using Node.js, Express and MySQL.",
     problem: "A news app's backend needed ongoing maintenance and new features.",
     approach: "Maintained the REST APIs and added features using Node.js, Express and MySQL.",
-    outcome: "Backend work on a product in use, alongside the frontend work in my other projects.",
+    outcome: "New features added to the news app's backend REST APIs.",
     stack: ["Node.js", "Express", "MySQL", "REST APIs"],
     links: {},
     theme: { bg: "#14110a", ink: "#f5e6c4", accent: "#ffb000", font: "mono", style: "terminal" },
@@ -273,42 +273,87 @@ export const notes = [
   { title: "Fun facts", body: "This site is a tiny operating system.\nTry `sudo hire me` in the Terminal." },
 ];
 
-/** The Gazette (noir newspaper app) — your writing, press, achievements. */
-export const gazette = {
-  lead: {
-    kicker: "Case closed · Lead story",
-    headline: "Book a storage unit in under 5 minutes",
-    deck: "How a headless Shopify platform turned a slow booking process into a five-minute checkout.",
-    body: "Customers pick a unit size, see live pricing and book on the spot. VAT, discounts and volume pricing all live in Shopify, so the business changes prices without calling a developer.",
-    caseNo: "001",
-    file: "The client: a self-storage business that needed online booking.\nThe tools: Next.js, TypeScript and the Shopify Storefront GraphQL API.\nThe twist: VAT, discounts and volume pricing all had to stay manageable in Shopify.\nThe verdict: customers book a unit in under 5 minutes.",
-  },
-  stories: [
-    {
-      headline: "Speed case: 60% fewer API calls",
-      text: "Core Web Vitals and SEO improved, and repeat Sanity API calls cut by 60% with Next.js Data Cache.",
-      file: "Suspects: slow pages and repeated Sanity API calls.\nEvidence: Lighthouse, PageSpeed Insights and Screaming Frog.\nThe fix: Next.js Data Cache cut repeat API calls by 60%, and Google Tag Manager now tracks the booking funnel.",
-      caseNo: "002",
-    },
-    {
-      headline: "Paperwork busted at the front gate",
-      text: "A Visitor Management System in React + Redux cut manual record handling by 60%.",
-      file: "Location: Sumadhura Infracon.\nThe problem: visitor records handled by hand.\nThe fix: a Visitor Management System in React + Redux, with D3.js charts for management.\nResult: 60% less manual record handling.",
-      caseNo: "003",
-    },
-  ],
-  notebook: ["React · Next.js", "React Native", "Node.js · Express", "AI · Gemini · MCP"],
+/**
+ * The Gazette (noir newspaper app): one page per project at the current company.
+ * Every line in `facts` restates the Software Engineer résumé; nothing else.
+ * `slug` links each page to its project app (see `projects`).
+ */
+export type GazettePage = {
+  slug: string;
+  headline: string;
+  deck: string;
+  /** Big numbers for the page. Only figures that appear on the résumé. */
+  figures: { value: string; label: string }[];
+  facts: string[];
 };
 
-/** Uncharted (map game) — your CAREER JOURNEY, not projects. */
-export const journey = [
-  { id: "camp", kind: "Camp · Start", title: "Coimbatore, India", text: "Where the journey starts. Explore the map to follow it." },
-  { id: "bsc", kind: "Academy · 2021", title: "Sri Krishna College", text: "B.Sc. Computer Science at Sri Krishna College of Arts and Science." },
-  { id: "mca", kind: "Academy · 2023", title: "Dr. G.R. Damodaran College", text: "Master of Computer Applications (MCA) at Dr. G.R. Damodaran College of Science." },
-  { id: "job1", kind: "Outpost · Mar–Dec 2024", title: "Sumadhura Infracon", text: "Frontend Developer. Led a Visitor Management System in React + Redux, built D3.js charts and a lead-capture kiosk." },
-  { id: "job2", kind: "Fortress · Jan 2025 — now", title: "Boolean & Beyond", text: "Software Engineer. Next.js, Sanity CMS, Shopify, Core Web Vitals and CI/CD on AWS Amplify." },
-  { id: "summit", kind: "Summit · What's next", title: "You made it", text: "Next stop: your team? Let's build something together." },
-];
+export const gazette = {
+  company: "boolean-and-beyond",
+  notebook: ["React · Next.js", "React Native", "Node.js · Express", "AI · Gemini · MCP"],
+  pages: [
+    {
+      slug: "storage-booking-platform",
+      headline: "Storage unit booked in under five minutes",
+      deck: "A headless self-storage booking platform, co-developed with Next.js, TypeScript and the Shopify Storefront GraphQL API.",
+      figures: [{ value: "< 5 min", label: "to pick a unit, see live pricing and book" }],
+      facts: [
+        "Co-developed a headless self-storage booking platform with Next.js, TypeScript and the Shopify Storefront GraphQL API.",
+        "Customers pick a unit size, see live pricing and book in under 5 minutes.",
+        "VAT, discounts and volume pricing are managed in Shopify.",
+      ],
+    },
+    {
+      slug: "storage-marketing-site",
+      headline: "Editors publish without a deploy",
+      deck: "The marketing website for a Netherlands-based storage company, built with Next.js and Sanity CMS.",
+      figures: [
+        { value: "70%", label: "less developer dependency" },
+        { value: "60%", label: "fewer repeat Sanity API calls" },
+      ],
+      facts: [
+        "Built the marketing website for a Netherlands-based storage company with Next.js and Sanity CMS.",
+        "Catch-all dynamic routes let editors publish without a deploy.",
+        "CI/CD with Bitbucket Pipelines and AWS Amplify cut developer dependency by 70%.",
+        "Improved Core Web Vitals and SEO using Lighthouse, PageSpeed Insights and Screaming Frog.",
+        "Cut repeat Sanity API calls by 60% with Next.js Data Cache.",
+        "Set up Google Tag Manager to track the booking funnel.",
+      ],
+    },
+    {
+      slug: "admin-platform",
+      headline: "Search stops chasing stale results",
+      deck: "A React admin platform, maintained and extended with reusable components and custom CRUD hooks.",
+      figures: [{ value: "~40%", label: "fewer API calls from search" }],
+      facts: [
+        "Maintained and extended a React admin platform with reusable components and custom CRUD hooks.",
+        "Added debounced search with AbortController.",
+        "Cut API calls by about 40% and avoided stale results.",
+      ],
+    },
+    {
+      slug: "aggrow",
+      headline: "Trading app lands on Android and iOS",
+      deck: "Aggrow, a B2B commodity-trading app in React Native, with a channel-partner dashboard in React.",
+      figures: [],
+      facts: [
+        "Developed the Aggrow B2B commodity-trading app in React Native, for Android and iOS.",
+        "Developed its channel-partner dashboard in React.",
+        "Defined API contracts with the backend team.",
+      ],
+    },
+    {
+      slug: "news-app-backend",
+      headline: "Inside the news desk's engine room",
+      deck: "The backend REST APIs of a news app, maintained and extended with Node.js, Express and MySQL.",
+      figures: [],
+      facts: [
+        "Maintained the backend REST APIs of a news app.",
+        "Added features using Node.js, Express and MySQL.",
+      ],
+    },
+  ] satisfies GazettePage[],
+};
+
 
 /**
  * Freelance work — shown in the Studio app (the "Freelance" drive on the desktop).

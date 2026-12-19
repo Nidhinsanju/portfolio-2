@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { apps } from "@/lib/apps";
-import { projects, journey, linkedin, freelance, groups, groupOf } from "@/content/site";
+import { projects, linkedin, freelance, groups, groupOf } from "@/content/site";
 import { useOS } from "./store";
 import { AppIcon } from "./AppIcon";
 
@@ -14,7 +14,6 @@ export function buildIndex(): Hit[] {
     ...freelance.map((f) => ({ label: f.client, kind: `Freelance · ${f.kind}`, app: "studio", keywords: `${f.summary} ${f.stack.join(" ")} freelance client` })),
     ...groups.map((g) => ({ label: g.name, kind: g.kind === "work" ? "Folder · Work" : "Folder · Personal", app: "finder", folder: g.id, keywords: `${g.blurb} ${g.role ?? ""}` })),
     ...projects.map((p) => ({ label: p.name, kind: `${groupOf(p)?.name ?? "Project"} · ${p.kind}`, app: `project:${p.slug}`, keywords: `${p.summary} ${p.stack.join(" ")}` })),
-    ...journey.map((j) => ({ label: j.title, kind: j.kind, app: "uncharted", keywords: j.text })),
     ...linkedin.skills.map((s) => ({ label: s, kind: "Skill", app: "browser", keywords: "skill" })),
   ];
 }
@@ -70,7 +69,7 @@ export function Spotlight() {
           <input
             ref={input}
             value={q}
-            placeholder="Search projects, skills, journey…"
+            placeholder="Search projects, skills, freelance work…"
             aria-label="Search"
             onChange={(e) => {
               setQ(e.target.value);

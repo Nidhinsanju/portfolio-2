@@ -8,7 +8,6 @@ an iPhone-style home screen on phones. Every section is an app.
 | Projects (Finder) | All projects; open any as its own themed app |
 | Voyager (browser) | 3 tabs: GitHub (live), LinkedIn, AI reading list (live RSS) |
 | The Gazette | Noir newspaper: your wins and writing as case files |
-| Uncharted | Fog-of-war map of your career journey |
 | Notes · Terminal · Mail · Résumé | About, easter eggs, contact, recruiter quick view |
 
 ## 1. Make it yours (10 minutes)
@@ -19,7 +18,7 @@ Everything personal is in **`content/site.ts`**. Replace every `[bracketed]` val
 - `accounts`: GitHub username (live data) and LinkedIn URL
 - `linkedin`: headline, about, experience, education, skills
 - `projects`: one entry per project; `theme.style` is `brutal`, `soft`, `terminal` or `editorial`
-- `gazette`: your stories; `journey`: your career stops for the map
+- `gazette`: one newspaper page per project at your current company
 
 Put your résumé at `public/resume.pdf`.
 

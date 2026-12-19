@@ -39,16 +39,6 @@ export function AppIcon({ id, size = 54 }: { id: AppId; size?: number }) {
       return (
         <span style={{ ...box, background: "#e7e3d9", color: "#111", fontFamily: "var(--f-fraktur)", fontSize: 32 * s, lineHeight: 1 }}>G</span>
       );
-    case "uncharted":
-      return (
-        <span style={{ ...box, background: "#efeae0" }}>
-          <svg width={38 * s} height={38 * s} viewBox="0 0 38 38" aria-hidden="true">
-            <path d="M3 9 13 5l12 4 10-4v24l-10 4-12-4-10 4z" fill="none" stroke="#1f1d1a" strokeWidth="2" strokeLinejoin="round" />
-            <path d="M13 5v24M25 9v24" stroke="#1f1d1a" strokeWidth="1.4" strokeDasharray="2 2" />
-            <circle cx="25" cy="17" r="3.4" fill="#d9481f" />
-          </svg>
-        </span>
-      );
     case "notes":
       return (
         <span style={{ ...box, background: "#fff", display: "flex", flexDirection: "column" }}>

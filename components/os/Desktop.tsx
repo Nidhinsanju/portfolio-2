@@ -38,7 +38,6 @@ function MenuBar() {
       <button className="mb-item" onClick={() => os.open("studio")}>Freelance</button>
       <button className="mb-item" onClick={() => os.open("browser")}>Profiles</button>
       <button className="mb-item" onClick={() => os.open("gazette")}>Stories</button>
-      <button className="mb-item" onClick={() => os.open("uncharted")}>Journey</button>
       <button className="mb-item" onClick={() => os.open("mail")}>Contact</button>
       <span className="mb-right">
         <button className="mb-quick" onClick={() => os.open("resume")}>Quick view</button>
