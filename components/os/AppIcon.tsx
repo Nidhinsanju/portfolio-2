@@ -37,7 +37,16 @@ export function AppIcon({ id, size = 54 }: { id: AppId; size?: number }) {
       );
     case "gazette":
       return (
-        <span style={{ ...box, background: "#e7e3d9", color: "#111", fontFamily: "var(--f-fraktur)", fontSize: 32 * s, lineHeight: 1 }}>G</span>
+        <span style={{ ...box, background: "#e7e3d9" }}>
+          {/* A folded newspaper, drawn rather than typed, so the dock needs no newspaper font. */}
+          <svg width={36 * s} height={36 * s} viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M5 7h22v21a2 2 0 0 0 2 2H7a2 2 0 0 1-2-2z" fill="#fbf8f1" stroke="#111" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M27 12h4v16a2 2 0 0 1-4 0" fill="#fbf8f1" stroke="#111" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M8.5 10.5h15" stroke="#111" strokeWidth="2.6" />
+            <rect x="8.5" y="14" width="7" height="6" fill="#111" />
+            <path d="M18 14.5h5.5M18 17h5.5M18 19.5h5.5M8.5 23h15M8.5 25.5h15" stroke="#111" strokeWidth="1.1" />
+          </svg>
+        </span>
       );
     case "notes":
       return (
@@ -48,7 +57,7 @@ export function AppIcon({ id, size = 54 }: { id: AppId; size?: number }) {
       );
     case "terminal":
       return (
-        <span style={{ ...box, background: "#1c1c1e", color: "#fff", fontFamily: "var(--f-mono)", fontWeight: 700, fontSize: 16 * s }}>
+        <span style={{ ...box, background: "#1c1c1e", color: "#fff", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontWeight: 700, fontSize: 16 * s }}>
           &gt;_
         </span>
       );

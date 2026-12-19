@@ -32,6 +32,8 @@ const EDGES: [string, string][] = [
 ];
 
 const TIER = ["#ffd166", "#7cc7ff", "#b49cff", "#ff8a6b"];
+/** The device's own monospace font: the wallpaper never waits on a web font. */
+const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
 
 /** Gentle S-curve between two nodes, like a wire on a schematic. */
@@ -40,8 +42,15 @@ function wire(a: N, b: N) {
   return `M${a.x} ${a.y} C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
 }
 
-export function Wallpaper() {
+/**
+ * `animated`: data packets travel along the wires. They live on their own SVG
+ * layer so the (large, static) drawing is painted once and never repainted.
+ * Phones pass `animated={false}`: a still wallpaper keeps scrolling smooth and
+ * saves battery, and the frosted-glass widgets on top never need re-blurring.
+ */
+export function Wallpaper({ animated = true }: { animated?: boolean }) {
   return (
+    <>
     <svg className="wallpaper" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="wp-glow-a" cx="18%" cy="82%" r="60%">
@@ -63,9 +72,22 @@ export function Wallpaper() {
           <rect width="200" height="200" fill="url(#wp-grid)" />
           <path d="M200 0H0V200" fill="none" stroke="#9fb6ff" strokeOpacity=".1" />
         </pattern>
-        <filter id="wp-blur" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="6" />
-        </filter>
+        <radialGradient id="wp-node-0">
+          <stop offset="0" stopColor="#ffd166" stopOpacity=".5" />
+          <stop offset="1" stopColor="#ffd166" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="wp-node-1">
+          <stop offset="0" stopColor="#7cc7ff" stopOpacity=".5" />
+          <stop offset="1" stopColor="#7cc7ff" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="wp-node-2">
+          <stop offset="0" stopColor="#b49cff" stopOpacity=".5" />
+          <stop offset="1" stopColor="#b49cff" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="wp-node-3">
+          <stop offset="0" stopColor="#ff8a6b" stopOpacity=".5" />
+          <stop offset="1" stopColor="#ff8a6b" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
       {/* base + light */}
@@ -83,7 +105,7 @@ export function Wallpaper() {
         <path d="M260 160a36 36 0 0 0 36 36" strokeDasharray="4 4" />
         <path d="M0 -24H380M0 -30V-18M380 -30V-18" strokeOpacity=".5" />
         <path d="M404 0V260M398 0H410M398 260H410" strokeOpacity=".5" />
-        <g fill="#9fe3ff" fillOpacity=".45" stroke="none" fontFamily="var(--f-mono), monospace" fontSize="12">
+        <g fill="#9fe3ff" fillOpacity=".45" stroke="none" fontFamily={MONO} fontSize="12">
           <text x="150" y="-34">12.4 m</text>
           <text x="20" y="60">living</text>
           <text x="190" y="60">kitchen · se</text>
@@ -94,27 +116,20 @@ export function Wallpaper() {
         <g transform="translate(450 -60)" strokeOpacity=".45">
           <circle r="22" />
           <path d="M0 -30V30M-30 0H30" />
-          <text y="-36" textAnchor="middle" fill="#9fe3ff" fillOpacity=".55" stroke="none" fontSize="11" fontFamily="var(--f-mono), monospace">N</text>
+          <text y="-36" textAnchor="middle" fill="#9fe3ff" fillOpacity=".55" stroke="none" fontSize="11" fontFamily={MONO}>N</text>
         </g>
       </g>
 
       {/* component tree → data layer */}
       <g className="wp-tree">
         {EDGES.map(([a, b]) => (
-          <path key={`${a}-${b}`} id={`wp-e-${a}-${b}`} d={wire(byId[a], byId[b])} fill="none" stroke="#c9d6ff" strokeOpacity=".22" strokeWidth="1.2" />
-        ))}
-        {EDGES.map(([a, b], i) => (
-          <circle key={`p-${a}-${b}`} r="2.6" fill={TIER[byId[b].tier]} className="wp-packet">
-            <animateMotion dur={`${5 + (i % 5)}s`} begin={`${(i * 0.7) % 5}s`} repeatCount="indefinite">
-              <mpath href={`#wp-e-${a}-${b}`} />
-            </animateMotion>
-          </circle>
+          <path key={`${a}-${b}`} d={wire(byId[a], byId[b])} fill="none" stroke="#c9d6ff" strokeOpacity=".22" strokeWidth="1.2" />
         ))}
         {NODES.map((n) => (
           <g key={n.id} transform={`translate(${n.x} ${n.y})`}>
-            <circle r="16" fill={TIER[n.tier]} opacity=".35" filter="url(#wp-blur)" />
+            <circle r="22" fill={`url(#wp-node-${n.tier})`} />
             <circle r="5" fill="#0d1230" stroke={TIER[n.tier]} strokeWidth="2" />
-            <text x="12" y="-10" fill="#e6ecff" fillOpacity=".55" fontSize="13" fontFamily="var(--f-mono), monospace">
+            <text x="12" y="-10" fill="#e6ecff" fillOpacity=".55" fontSize="13" fontFamily={MONO}>
               {n.label}
             </text>
           </g>
@@ -122,9 +137,24 @@ export function Wallpaper() {
       </g>
 
       {/* title block, like a drawing sheet */}
-      <g fontFamily="var(--f-mono), monospace" fill="#c9d6ff" fillOpacity=".3" fontSize="12">
+      <g fontFamily={MONO} fill="#c9d6ff" fillOpacity=".3" fontSize="12">
         <text x="40" y="975">SHEET 01 · FULL-STACK · UI → API → DATA</text>
       </g>
     </svg>
+    {animated && (
+      <svg className="wallpaper wp-packets" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          {EDGES.map(([a, b]) => <path key={`${a}-${b}`} id={`wp-e-${a}-${b}`} d={wire(byId[a], byId[b])} />)}
+        </defs>
+        {EDGES.map(([a, b], i) => (
+          <circle key={`p-${a}-${b}`} r="2.6" fill={TIER[byId[b].tier]} className="wp-packet">
+            <animateMotion dur={`${5 + (i % 5)}s`} begin={`${(i * 0.7) % 5}s`} repeatCount="indefinite">
+              <mpath href={`#wp-e-${a}-${b}`} />
+            </animateMotion>
+          </circle>
+        ))}
+      </svg>
+    )}
+    </>
   );
 }

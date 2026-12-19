@@ -21,7 +21,7 @@ const core: AppMeta[] = [
   { id: "terminal", title: "Terminal", description: "A terminal with a few hidden commands.", route: "/apps/terminal", size: { w: 620, h: 380 }, inDock: true },
   { id: "mail", title: "Mail", description: `Contact ${site.name}.`, route: "/apps/mail", size: { w: 560, h: 460 }, inDock: true },
   { id: "studio", title: "Studio", description: `Freelance client work by ${site.name}: live websites built independently.`, route: "/apps/studio", size: { w: 980, h: 640 }, inDock: false },
-  { id: "resume", title: "Résumé", description: `The one-page résumé of ${site.name}.`, route: "/apps/resume", size: { w: 720, h: 640 }, inDock: true },
+  { id: "resume", title: "Résumé", description: `The one-page résumé of ${site.name}.`, route: "/apps/resume", size: { w: 880, h: 760 }, inDock: true },
 ];
 
 const projectApps: AppMeta[] = projects.map((p) => ({

@@ -404,3 +404,82 @@ export const freelance: Freelance[] = [
 /** Projects in one folder, and the folder a project lives in. */
 export const projectsIn = (groupId: string) => projects.filter((p) => p.group === groupId);
 export const groupOf = (p: Project) => groups.find((g) => g.id === p.group);
+
+/**
+ * The Résumé app, mirroring public/resume.pdf line for line.
+ * `**text**` marks the bold phrases exactly as they are bold in the PDF.
+ * If you edit the PDF, edit this too so the two stay the same.
+ */
+export type ResumeEntry = { title: string; org?: string; right?: string; links?: { label: string; url: string }[]; bullets?: string[] };
+
+export const resumeDoc = {
+  name: "Nidhin Sanju K",
+  contact: [
+    { label: "+91 94867 36252" },
+    { label: "Coimbatore, India" },
+    { label: "nidhinsanjuk@gmail.com", url: "mailto:nidhinsanjuk@gmail.com" },
+    { label: "linkedin.com/in/nidhin-sanju-developer", url: "https://www.linkedin.com/in/nidhin-sanju-developer" },
+    { label: "GitHub", url: "https://github.com/Nidhinsanju" },
+  ] as { label: string; url?: string }[],
+  summary:
+    "Full Stack Developer with **2.7+ years of experience** building web and mobile apps with **React, Next.js, React Native and TypeScript**, plus backend APIs in **Node.js and Express**. Worked on a Shopify-based booking and checkout platform, admin panels, a news app’s backend and a Visitor Management System. Comfortable with **Redux Toolkit**, custom hooks, **RBAC**, **Core Web Vitals** and CI/CD on **AWS Amplify**.",
+  experience: [
+    {
+      title: "Software Engineer",
+      org: "Boolean & Beyond",
+      right: "Jan 2025 – Present",
+      bullets: [
+        "Built the marketing website for a Netherlands-based storage company with **Next.js and Sanity CMS**. Catch-all dynamic routes let editors publish without a deploy, and **CI/CD with Bitbucket Pipelines and AWS Amplify** cut developer dependency by **70%**.",
+        "Improved **Core Web Vitals** and SEO using Lighthouse, PageSpeed Insights and Screaming Frog, and cut repeat Sanity API calls by **60%** with Next.js Data Cache. Set up **Google Tag Manager** to track the booking funnel.",
+        "Maintained and extended a React admin platform with **reusable components** and custom CRUD hooks. Added debounced search with **AbortController**, cutting API calls by about **40%** and avoiding stale results.",
+        "Co-developed a headless self-storage booking platform with **Next.js, TypeScript** and the **Shopify Storefront GraphQL API**. Customers pick a unit size, see live pricing and book in **under 5 minutes**, with VAT, discounts and volume pricing managed in Shopify.",
+        "Maintained and added features to a news app’s backend **REST APIs** using **Node.js, Express and MySQL**.",
+      ],
+    },
+    {
+      title: "Frontend Developer",
+      org: "Sumadhura Infracon",
+      right: "Mar 2024 – Dec 2024",
+      bullets: [
+        "Led the frontend of a **Visitor Management System** in **React + Redux**, reducing manual record handling by **60%**, and built **D3.js** charts for management.",
+        "Reduced UI-related production issues by **40%** through testing and debugging, and rebuilt the responsive UI with **cross-browser** support for desktop, tablet and mobile.",
+        "Built an interactive **lead-capture kiosk** for pre-sales enquiries, cutting manual form filling by **70%**.",
+      ],
+    },
+  ] as ResumeEntry[],
+  skills: [
+    ["Languages", "JavaScript (ES6+), TypeScript, HTML5, CSS3, SQL"],
+    ["Frontend & Mobile", "React.js, Next.js (SSR, SSG, ISR, App Router), React Native, React Navigation"],
+    ["Backend", "Node.js, Express.js, REST APIs, GraphQL, MongoDB, MySQL"],
+    ["State & Data", "Redux Toolkit, Context API, React Query"],
+    ["Styling", "Tailwind CSS, SCSS, Styled Components, Material UI"],
+    ["CMS & E-commerce", "Sanity CMS (GROQ), Shopify Storefront API, custom checkout flows"],
+    ["Visualization & 3D", "Recharts, D3.js, react-three-fiber"],
+    ["AI", "Gemini API, prompt engineering, Model Context Protocol (MCP)"],
+    ["Tools", "Git, GitHub, Bitbucket, AWS Amplify, Vercel, Postman, Figma, Jira, Google Tag Manager"],
+  ] as [string, string][],
+  projects: [
+    {
+      title: "AI Home Planner (Vastu 3D Floor Planner)",
+      links: [
+        { label: "Live", url: "https://home-planner-murex-phi.vercel.app" },
+        { label: "GitHub", url: "https://github.com/Nidhinsanju/Home-planner" },
+        { label: "LinkedIn", url: "https://lnkd.in/p/gjRRASkf" },
+      ],
+      bullets: [
+        "Built a 2D and 3D floor-plan editor with **Next.js, React Three Fiber and MongoDB** that checks room layouts against Vastu rules.",
+        "Added an AI assistant on the **Gemini API** that turns plain-English requests (for example, “add a bedroom on the east side”) into **JSON actions** that update the plan.",
+        "Validated model responses on the backend before applying them, and added **prompt-injection** checks tested with adversarial inputs.",
+      ],
+    },
+    {
+      title: "MCP Server – Smart AI Gateway for IDEs",
+      links: [{ label: "GitHub", url: "https://github.com/Nidhinsanju/MCP-server.01" }],
+      bullets: ["Built a **TypeScript** MCP server that sends only selected prompts to premium LLMs and proposes file edits for approval."],
+    },
+  ] as ResumeEntry[],
+  education: [
+    { title: "Master of Computer Applications (MCA)", org: "Dr. G.R. Damodaran College of Science", right: "2023" },
+    { title: "B.Sc. Computer Science", org: "Sri Krishna College of Arts and Science", right: "2021" },
+  ] as ResumeEntry[],
+};

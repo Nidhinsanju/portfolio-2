@@ -28,7 +28,7 @@ export function Phone() {
 
   return (
     <div className="phone wall">
-      <Wallpaper />
+      <Wallpaper animated={false} />
       <main className="ph-home" aria-hidden={!!front}>
         <div className="ph-widget glass">
           <div className="ph-time" suppressHydrationWarning>{time}</div>

@@ -17,15 +17,16 @@ kbd{font:600 11px var(--f-sans);border:1px solid rgba(255,255,255,.5);border-rad
 /* ============ wallpaper + glass ============ */
 .wall{background:#0d1230}
 .wallpaper{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wp-packets{will-change:transform}
 @media (max-width:767px){.wp-plan{opacity:.6}}
-@media (prefers-reduced-motion:reduce){.wp-packet{display:none}}
+@media (prefers-reduced-motion:reduce){.wp-packets{display:none}}
 .glass{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7)}
 
 /* ============ boot ============ */
-.boot{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:42px;transition:opacity .4s}
+.boot{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:42px;transition:opacity .25s}
 .boot.out{opacity:0}
 .boot-bar{width:180px;height:5px;border-radius:5px;background:#333;overflow:hidden}
-.boot-bar span{display:block;height:100%;width:100%;background:#fff;border-radius:5px;transform-origin:left;animation:boot 1.2s ease-in-out both}
+.boot-bar span{display:block;height:100%;width:100%;background:#fff;border-radius:5px;transform-origin:left;animation:boot .55s ease-out both}
 @keyframes boot{from{transform:scaleX(0)}}
 
 /* ============ desktop ============ */
@@ -157,16 +158,37 @@ kbd{font:600 11px var(--f-sans);border:1px solid rgba(255,255,255,.5);border-rad
 /* ============ résumé ============ */
 .resume{min-height:100%;background:#7d7d83;display:flex;flex-direction:column}
 .resume-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#ececee;font-size:13px;border-bottom:1px solid #d1d1d6}
-.resume-page{background:#fff;margin:22px auto;width:min(620px,calc(100% - 32px));padding:40px 44px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:13px;line-height:1.5}
-.resume-page h1{margin:0;font-size:28px;letter-spacing:-.02em}
-.resume-role{color:#555;margin-top:2px}
-.resume-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
-.resume-sum{margin:16px 0}
-.resume-page h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1.5px solid #111;padding-bottom:4px;margin:20px 0 10px}
-.resume-item{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin-bottom:10px}
-.resume-item span{color:#666;font-size:12px}
-.resume-item p{grid-column:1/-1;margin:2px 0 0;color:#444}
-@container (max-width:520px){.resume-page{padding:26px 20px}}
+/* The page mirrors public/resume.pdf: A4 (595 × 842 pt), LaTeX article style.
+   --pt is one PDF point at the current page width, so every size below is
+   copied straight from the PDF (10 pt body, 9 pt contact line, ~25 pt name). */
+.rs-desk{container-type:inline-size;padding:22px 0 30px}
+.rs-page{--w:min(794px,calc(100cqi - 40px));--pt:calc(var(--w) / 595);width:var(--w);min-height:calc(842 * var(--pt));margin:0 auto;box-sizing:border-box;padding:calc(30 * var(--pt)) calc(36 * var(--pt)) calc(36 * var(--pt));background:#fff;color:#000;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:"Latin Modern Roman","LM Roman 10","CMU Serif",var(--f-news),Georgia,"Times New Roman",serif;font-size:calc(10 * var(--pt));line-height:1.22;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+.rs-page a{color:#0000ee;text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.06em}
+.rs-head{text-align:center;margin-bottom:calc(8 * var(--pt))}
+.rs-head h1{margin:0;font-size:calc(24.9 * var(--pt));font-weight:700;line-height:1.1;letter-spacing:.005em}
+.rs-contact{margin:calc(3 * var(--pt)) 0 0;font-size:calc(9 * var(--pt))}
+.rs-sep{white-space:pre}
+.rs-sec{margin-top:calc(10 * var(--pt))}
+.rs-sec h2{margin:0 0 calc(4 * var(--pt));padding-bottom:calc(2 * var(--pt));border-bottom:calc(.8 * var(--pt)) solid #000;font-size:calc(12 * var(--pt));font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.2}
+.rs-para{margin:0;text-align:justify;hyphens:auto}
+.rs-entry{margin-bottom:calc(5 * var(--pt))}
+.rs-line{display:flex;justify-content:space-between;align-items:baseline;gap:calc(10 * var(--pt))}
+.rs-right{white-space:nowrap;flex:none}
+.rs-entry ul{margin:calc(2 * var(--pt)) 0 0;padding-left:calc(24 * var(--pt))}
+.rs-entry li{margin-bottom:calc(1.5 * var(--pt));text-align:justify;hyphens:auto}
+.rs-entry li::marker{font-size:.9em}
+.rs-skills{display:grid;grid-template-columns:max-content 1fr;gap:0 calc(10 * var(--pt));margin:0}
+.rs-skills dt{font-weight:700}
+.rs-skills dd{margin:0}
+/* Narrow windows and phones: same look, but text stays readable and lines reflow. */
+@container (max-width:600px){
+  .rs-desk{padding:10px 0 20px}
+  .rs-page{--w:calc(100cqi - 16px);--pt:1.32px;min-height:0;padding:22px 16px}
+  .rs-line{flex-direction:column;gap:0}
+  .rs-skills{grid-template-columns:1fr}
+  .rs-skills dd{margin-bottom:4px}
+  .rs-para,.rs-entry li{text-align:left}
+}
 
 /* ============ browser ============ */
 .bz{display:flex;flex-direction:column;height:100%;background:#fff}
@@ -381,6 +403,7 @@ kbd{font:600 11px var(--f-sans);border:1px solid rgba(255,255,255,.5);border-rad
 .ph-role{font-size:14px;opacity:.9}
 .ph-search{align-self:center;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 16px;margin:16px 0;color:#fff;font-size:14px;cursor:pointer}
 .ph-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 8px}
+@media (min-width:600px){.ph-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.ph-home{max-width:760px;margin:0 auto}}
 .ph-app{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .ph-app span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
 .ph-dock{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:30px;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center}
@@ -450,3 +473,6 @@ kbd{font:600 11px var(--f-sans);border:1px solid rgba(255,255,255,.5);border-rad
 .ph-folder>span{border-radius:5px!important;font-size:7px!important;box-shadow:none!important}
 .pa-ribbon{align-self:flex-start;margin:-20px 0 -14px;font:600 11px var(--f-sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:#e3efff;color:#1f6fd1}
 .pa-ribbon.personal{background:#efe9ff;color:#6a4bd6}
+
+/* Phone turned sideways: a compact widget and dock leave room for the apps. */
+@media (max-height:500px){.ph-home .ph-widget{padding:10px 16px;border-radius:18px}.ph-home .ph-time{font-size:32px}.ph-search{margin:8px 0}.ph-dock{padding:8px 14px;border-radius:24px}.ph-home{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}

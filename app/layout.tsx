@@ -7,7 +7,8 @@ import { accounts, site } from "@/content/site";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--f-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono" });
+// Only apps use the mono font (Terminal, Studio…), so it loads when they open.
+const mono = JetBrains_Mono({ subsets: ["latin"], preload: false, variable: "--f-mono" });
 // App-specific fonts: not preloaded, fetched only when an app uses them.
 const fraktur = UnifrakturMaguntia({ subsets: ["latin"], preload: false, weight: "400", variable: "--f-fraktur" });
 const oswald = Oswald({ subsets: ["latin"], preload: false, variable: "--f-oswald" });

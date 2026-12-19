@@ -10,7 +10,9 @@ import { Phone } from "./Phone";
 function useIsPhone() {
   const [v, setV] = useState<boolean | null>(null);
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
+    // Phone layout for narrow screens, and for short ones too (a phone turned
+    // sideways is wide but only ~400px tall: too short for desktop windows).
+    const mq = window.matchMedia("(max-width: 767px), (max-height: 500px)");
     const on = () => setV(mq.matches);
     on();
     mq.addEventListener("change", on);
@@ -36,10 +38,11 @@ function Boot({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const seen = sessionStorage.getItem("booted");
-    const ms = still || seen ? 150 : 1300;
+    // Short on purpose: the boot screen is a flourish, not a wait (it delays what visitors see).
+    const ms = still || seen ? 0 : 550;
     sessionStorage.setItem("booted", "1");
     const a = setTimeout(() => setOut(true), ms);
-    const b = setTimeout(onDone, ms + 400);
+    const b = setTimeout(onDone, ms + 250);
     return () => {
       clearTimeout(a);
       clearTimeout(b);
