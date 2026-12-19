@@ -18,7 +18,6 @@ export default function Resume() {
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={accounts.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a href={accounts.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
-            <a href={accounts.leetcodeUrl} target="_blank" rel="noreferrer">LeetCode</a>
           </div>
         </header>
         <p className="resume-sum">{linkedin.about}</p>

@@ -3,25 +3,30 @@
 import { useEffect, useState } from "react";
 import { accounts, linkedin, site } from "@/content/site";
 
-type TabId = "github" | "linkedin" | "leetcode" | "ai" | "fifth";
+type TabId = "github" | "linkedin" | "ai";
 const host = site.url.replace(/^https?:\/\//, "");
 
 const TABS: { id: TabId; label: string; path: string; real: string; dot: string }[] = [
   { id: "github", label: "GitHub", path: "github", real: accounts.githubUrl, dot: "#24292f" },
   { id: "linkedin", label: "LinkedIn", path: "linkedin", real: accounts.linkedin, dot: "#0a66c2" },
-  { id: "leetcode", label: "LeetCode", path: "leetcode", real: accounts.leetcodeUrl, dot: "#ffa116" },
   { id: "ai", label: "AI reading list", path: "reading/ai", real: "https://news.ycombinator.com", dot: "#7c3aed" },
-  { id: "fifth", label: accounts.fifth.label, path: accounts.fifth.label.toLowerCase(), real: accounts.fifth.url, dot: "#10b981" },
 ];
 
-function useJSON<T>(url: string) {
+/** Fetch JSON; with `everyMs`, fetch again on that interval while the tab stays open. */
+function useJSON<T>(url: string, everyMs?: number) {
   const [data, setData] = useState<T | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => {
     let live = true;
-    fetch(url).then((r) => r.json()).then((j) => live && setData(j)).catch(() => live && setErr(true));
-    return () => { live = false; };
-  }, [url]);
+    const load = () =>
+      fetch(url, { cache: "no-store" }).then((r) => r.json()).then((j) => live && setData(j)).catch(() => live && setErr(true));
+    load();
+    const id = everyMs ? setInterval(load, everyMs) : undefined;
+    return () => {
+      live = false;
+      if (id) clearInterval(id);
+    };
+  }, [url, everyMs]);
   return { data, err };
 }
 
@@ -101,44 +106,28 @@ function LinkedInTab() {
   );
 }
 
-function Ring({ v, max, color, label }: { v: number; max: number; color: string; label: string }) {
-  const pct = max ? Math.min(1, v / max) : 0;
-  return (
-    <div className="lc-bar"><div className="lc-bar-h"><span style={{ color }}>{label}</span><b>{v}</b></div><div className="lc-track"><span style={{ width: `${pct * 100}%`, background: color }} /></div></div>
-  );
+/** "3 hours ago", "yesterday"… for the freshness line. */
+function ago(iso: string) {
+  const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+  if (mins < 60) return `${mins} min ago`;
+  const h = Math.round(mins / 60);
+  if (h < 24) return `${h} hour${h === 1 ? "" : "s"} ago`;
+  const d = Math.round(h / 24);
+  return d === 1 ? "yesterday" : `${d} days ago`;
 }
 
-function LeetCodeTab() {
-  const { data } = useJSON<any>("/api/leetcode");
-  if (!data) return <Skeleton />;
-  const deg = data.solved ? 360 : 0;
-  return (
-    <div className="lc">
-      <div className="lc-card lc-main">
-        <div className="lc-donut" style={{ background: `conic-gradient(#00b8a3 0 ${(data.easy / Math.max(1, data.solved)) * deg}deg, #ffc01e 0 ${((data.easy + data.medium) / Math.max(1, data.solved)) * deg}deg, #ef4743 0 ${deg}deg, #3e3e3e 0)` }}>
-          <div><b>{data.solved}</b><span>solved</span></div>
-        </div>
-        <div className="lc-bars">
-          <Ring v={data.easy} max={data.solved} color="#00b8a3" label="Easy" />
-          <Ring v={data.medium} max={data.solved} color="#ffc01e" label="Medium" />
-          <Ring v={data.hard} max={data.solved} color="#ef4743" label="Hard" />
-        </div>
-      </div>
-      <div className="lc-row">
-        <div className="lc-card"><span>Global ranking</span><b>{data.ranking ? data.ranking.toLocaleString() : "—"}</b></div>
-        <div className="lc-card"><span>Contest rating</span><b>{data.contest?.rating ?? "—"}</b></div>
-        <div className="lc-card"><span>Contests</span><b>{data.contest?.attended ?? "—"}</b></div>
-      </div>
-      <p className="lc-note">{data.live ? "Live from LeetCode, refreshed every few hours." : "Showing saved numbers (live data unavailable)."}</p>
-    </div>
-  );
-}
-
-function FeedTab({ src, title, sub }: { src?: string; title: string; sub: string }) {
-  const { data } = useJSON<any>(`/api/feed${src ? `?src=${src}` : ""}`);
+function FeedTab({ title, sub }: { title: string; sub: string }) {
+  // Re-check every 10 minutes while open, so a tab left open picks up new stories.
+  const { data } = useJSON<any>("/api/feed", 10 * 60 * 1000);
   return (
     <div className="feed">
-      <header><h2>{title}</h2><p>{sub}</p></header>
+      <header>
+        <h2>{title}</h2>
+        <p>{sub}</p>
+        {data?.latest && (
+          <div className="feed-fresh"><i aria-hidden="true" />Live · newest story {ago(data.latest)} · checks for new stories every {data.refreshMinutes} minutes</div>
+        )}
+      </header>
       {!data ? <Skeleton /> : data.items.length === 0 ? <div className="bz-empty">No posts to show yet.</div> : (
         <ol>
           {data.items.map((i: any) => (
@@ -160,13 +149,15 @@ export default function Browser() {
         {TABS.filter((x) => open.includes(x.id)).map((x) => (
           <div key={x.id} className={`bz-tab ${x.id === tab ? "on" : ""}`}>
             <button role="tab" aria-selected={x.id === tab} onClick={() => setTab(x.id)}>
-              <span className="bz-fav" style={{ background: x.dot }} />{x.label}
+              <span className="bz-fav" style={{ background: x.dot }} /><span className="bz-tab-l">{x.label}</span>
             </button>
             <button className="bz-x" aria-label={`Close ${x.label} tab`} onClick={() => {
               const rest = open.filter((o) => o !== x.id);
               setOpen(rest.length ? rest : TABS.map((q) => q.id));
               if (x.id === tab) setTab((rest[0] ?? "github") as TabId);
-            }}>×</button>
+            }}>
+              <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1l6 6M7 1L1 7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+            </button>
           </div>
         ))}
       </div>
@@ -178,9 +169,7 @@ export default function Browser() {
       <div className="bz-page" key={tab}>
         {tab === "github" && <GitHubTab />}
         {tab === "linkedin" && <LinkedInTab />}
-        {tab === "leetcode" && <LeetCodeTab />}
-        {tab === "ai" && <FeedTab title="What I’m reading in AI" sub="Headlines I follow, refreshed hourly. Each one links to the original." />}
-        {tab === "fifth" && <FeedTab src="fifth" title={`${site.name} · ${accounts.fifth.label}`} sub="Latest posts. Click one to read it on the original site." />}
+        {tab === "ai" && <FeedTab title="What I’m reading in AI" sub="Headlines I follow, updated through the day. Each one links to the original." />}
       </div>
     </div>
   );

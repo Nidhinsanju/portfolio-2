@@ -2,16 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { apps } from "@/lib/apps";
-import { projects, journey, linkedin } from "@/content/site";
+import { projects, journey, linkedin, freelance, groups, groupOf } from "@/content/site";
 import { useOS } from "./store";
 import { AppIcon } from "./AppIcon";
 
-type Hit = { label: string; kind: string; app: string; keywords: string };
+type Hit = { label: string; kind: string; app: string; keywords: string; folder?: string };
 
 export function buildIndex(): Hit[] {
   return [
     ...apps.filter((a) => !a.id.startsWith("project:")).map((a) => ({ label: a.title, kind: "App", app: a.id, keywords: a.description })),
-    ...projects.map((p) => ({ label: p.name, kind: `Project · ${p.kind}`, app: `project:${p.slug}`, keywords: `${p.summary} ${p.stack.join(" ")}` })),
+    ...freelance.map((f) => ({ label: f.client, kind: `Freelance · ${f.kind}`, app: "studio", keywords: `${f.summary} ${f.stack.join(" ")} freelance client` })),
+    ...groups.map((g) => ({ label: g.name, kind: g.kind === "work" ? "Folder · Work" : "Folder · Personal", app: "finder", folder: g.id, keywords: `${g.blurb} ${g.role ?? ""}` })),
+    ...projects.map((p) => ({ label: p.name, kind: `${groupOf(p)?.name ?? "Project"} · ${p.kind}`, app: `project:${p.slug}`, keywords: `${p.summary} ${p.stack.join(" ")}` })),
     ...journey.map((j) => ({ label: j.title, kind: j.kind, app: "uncharted", keywords: j.text })),
     ...linkedin.skills.map((s) => ({ label: s, kind: "Skill", app: "browser", keywords: "skill" })),
   ];
@@ -53,7 +55,8 @@ export function Spotlight() {
   if (!os.spotlight) return null;
   const go = (h: Hit) => {
     os.setSpotlight(false);
-    os.open(h.app);
+    if (h.folder) os.openFolder(h.folder);
+    else os.open(h.app);
   };
 
   return (

@@ -1,4 +1,4 @@
-import { accounts, aiFeeds } from "@/content/site";
+import { aiFeeds } from "@/content/site";
 
 type Item = { title: string; link: string; date: string; source: string };
 
@@ -24,15 +24,23 @@ function parse(xml: string, source: string): Item[] {
   }).filter((i) => i.title && i.link.startsWith("http"));
 }
 
-/** Headlines + links only (never full articles). ?src=fifth reads the 5th tab's feed. */
-export async function GET(req: Request) {
-  const src = new URL(req.url).searchParams.get("src");
-  const fifth = (accounts.fifth as { rss?: string }).rss;
-  const feeds = src === "fifth" ? (fifth ? [fifth] : []) : aiFeeds;
+/**
+ * How fresh the news is. This route itself is never cached (it runs on every
+ * request), but each source feed is kept for 30 minutes and then refetched in
+ * the background, so headlines update all day without hammering the sources.
+ */
+const REFRESH_SECONDS = 30 * 60;
+export const dynamic = "force-dynamic";
+
+/** Headlines + links only (never full articles). */
+export async function GET() {
+  const feeds = aiFeeds;
   const all = await Promise.all(
     feeds.map(async (url) => {
       try {
-        const r = await fetch(url, { headers: { "User-Agent": "os-portfolio" }, next: { revalidate: 60 * 60 } });
+        const r = await fetch(url, { headers: { "User-Agent": "os-portfolio" }, next: { revalidate: REFRESH_SECONDS } });
+        // A source outage must not be read as "no news": skip that source.
+        if (!r.ok) return [];
         return parse(await r.text(), new URL(url).hostname.replace(/^www\./, ""));
       } catch {
         return [];
@@ -40,5 +48,6 @@ export async function GET(req: Request) {
     }),
   );
   const items = all.flat().sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)).slice(0, 14);
-  return Response.json({ ok: true, items });
+  const latest = items.find((i) => Date.parse(i.date))?.date ?? null;
+  return Response.json({ ok: true, items, latest, refreshMinutes: REFRESH_SECONDS / 60 });
 }

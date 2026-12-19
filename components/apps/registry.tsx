@@ -15,6 +15,7 @@ const Resume = dynamic(() => import("./Resume"), { loading: Loading });
 const Browser = dynamic(() => import("./Browser"), { loading: Loading });
 const Gazette = dynamic(() => import("./Gazette"), { loading: Loading });
 const Uncharted = dynamic(() => import("./Uncharted"), { loading: Loading });
+const Studio = dynamic(() => import("./Studio"), { loading: Loading });
 const ProjectApp = dynamic(() => import("./ProjectApp"), { loading: Loading });
 
 /** If one app throws, only its window shows an error: the rest of the OS keeps running. */
@@ -52,6 +53,7 @@ function AppSwitch({ id }: { id: AppId }) {
     case "browser": return <Browser />;
     case "gazette": return <Gazette />;
     case "uncharted": return <Uncharted />;
+    case "studio": return <Studio />;
     default: return <div className="app-loading">Unknown app</div>;
   }
 }

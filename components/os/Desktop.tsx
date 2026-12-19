@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Wallpaper } from "./Wallpaper";
 import { apps, getApp } from "@/lib/apps";
-import { site, projects } from "@/content/site";
+import { site, groups } from "@/content/site";
 import { useOS } from "./store";
 import { Window } from "./Window";
-import { AppIcon } from "./AppIcon";
+import { AppIcon, FolderIcon } from "./AppIcon";
 import { Spotlight } from "./Spotlight";
 
 export function useClock(opts: Intl.DateTimeFormatOptions) {
@@ -34,6 +35,7 @@ function MenuBar() {
       </button>
       <b className="mb-app">{front}</b>
       <button className="mb-item" onClick={() => os.open("finder")}>Projects</button>
+      <button className="mb-item" onClick={() => os.open("studio")}>Freelance</button>
       <button className="mb-item" onClick={() => os.open("browser")}>Profiles</button>
       <button className="mb-item" onClick={() => os.open("gazette")}>Stories</button>
       <button className="mb-item" onClick={() => os.open("uncharted")}>Journey</button>
@@ -64,13 +66,6 @@ function Dock() {
           <span className="dk-dot" style={{ opacity: running.has(a.id) ? 1 : 0 }} />
         </button>
       ))}
-      <span className="dk-sep" />
-      {projects.map((p) => (
-        <button key={p.slug} className="dk" onClick={() => os.open(`project:${p.slug}`)} aria-label={p.name} title={p.name}>
-          <AppIcon id={`project:${p.slug}`} />
-          <span className="dk-dot" style={{ opacity: running.has(`project:${p.slug}`) ? 1 : 0 }} />
-        </button>
-      ))}
     </nav>
   );
 }
@@ -79,17 +74,22 @@ export function Desktop() {
   const os = useOS();
   return (
     <div className="desktop wall">
+      <Wallpaper />
       <MenuBar />
 
       <div className="desk-icons">
+        <button className="desk-icon desk-drive" onClick={() => os.open("studio")}>
+          <AppIcon id="studio" size={52} />
+          <span>Freelance</span>
+        </button>
         <button className="desk-icon" onClick={() => os.open("resume")}>
           <AppIcon id="resume" size={52} />
           <span>Résumé.pdf</span>
         </button>
-        {projects.map((p) => (
-          <button key={p.slug} className="desk-icon" onClick={() => os.open(`project:${p.slug}`)}>
-            <AppIcon id={`project:${p.slug}`} size={52} />
-            <span>{p.name}</span>
+        {groups.map((g) => (
+          <button key={g.id} className={`desk-icon desk-folder ${g.kind}`} onClick={() => os.openFolder(g.id)}>
+            <FolderIcon kind={g.kind} size={58} />
+            <span>{g.name}</span>
           </button>
         ))}
       </div>

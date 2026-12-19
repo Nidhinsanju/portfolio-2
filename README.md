@@ -6,7 +6,7 @@ an iPhone-style home screen on phones. Every section is an app.
 | App | What it is |
 |---|---|
 | Projects (Finder) | All projects; open any as its own themed app |
-| Voyager (browser) | 5 tabs: GitHub (live), LinkedIn, LeetCode (live), AI reading list (live RSS), your blog |
+| Voyager (browser) | 3 tabs: GitHub (live), LinkedIn, AI reading list (live RSS) |
 | The Gazette | Noir newspaper: your wins and writing as case files |
 | Uncharted | Fog-of-war map of your career journey |
 | Notes · Terminal · Mail · Résumé | About, easter eggs, contact, recruiter quick view |
@@ -16,7 +16,7 @@ an iPhone-style home screen on phones. Every section is an app.
 Everything personal is in **`content/site.ts`**. Replace every `[bracketed]` value:
 
 - `site`: name, role, email, **your real domain** (`url`; used by the sitemap, robots.txt and link previews)
-- `accounts`: GitHub and LeetCode usernames (live data), LinkedIn URL, and the 5th browser tab
+- `accounts`: GitHub username (live data) and LinkedIn URL
 - `linkedin`: headline, about, experience, education, skills
 - `projects`: one entry per project; `theme.style` is `brutal`, `soft`, `terminal` or `editorial`
 - `gazette`: your stories; `journey`: your career stops for the map
@@ -45,4 +45,4 @@ npm run dev      # http://localhost:3000
 - A real URL for every app and project (`/apps/gazette`, `/projects/project-alpha`), pre-rendered as HTML
 - `sitemap.xml` and `robots.txt`, generated from your content
 - Per-page titles and descriptions, plus a generated link-preview image
-- Structured `Person` data linking your LinkedIn, GitHub and LeetCode profiles
+- Structured `Person` data linking your LinkedIn and GitHub profiles

@@ -1,6 +1,6 @@
 "use client";
 
-import { projects } from "@/content/site";
+import { projects, groupOf } from "@/content/site";
 import { useOS } from "@/components/os/store";
 
 /**
@@ -14,13 +14,17 @@ export default function ProjectApp({ slug }: { slug: string }) {
   const t = p.theme;
   const vars = { "--pa-bg": t.bg, "--pa-ink": t.ink, "--pa-accent": t.accent } as React.CSSProperties;
   const term = t.style === "terminal";
-  const idx = projects.findIndex((x) => x.slug === slug);
-  const next = projects[(idx + 1) % projects.length];
+  const g = groupOf(p);
 
   return (
     <article className={`pa pa-${t.style} pa-f-${t.font}`} style={vars}>
+      {g && (
+        <div className={`pa-ribbon ${g.kind}`}>
+          {g.kind === "work" ? `Work · ${g.name} · ${g.period}` : "Personal Lab · side project"}
+        </div>
+      )}
       <header className="pa-hero">
-        <div className="pa-meta">{term ? `$ cat ${p.slug}/README.md` : `${p.kind} · ${p.year}`}</div>
+        <div className="pa-meta">{term ? `$ cat ${p.slug}/README.md` : p.kind}</div>
         <h1>{p.name}</h1>
         <p className="pa-sum">{p.summary}</p>
         <div className="pa-links">
@@ -41,12 +45,11 @@ export default function ProjectApp({ slug }: { slug: string }) {
           </div>
         ))}
       </section>
-      <section className="pa-stack">
+      {p.stack.length > 0 && <section className="pa-stack">
         <h2>{term ? "dependencies" : "Built with"}</h2>
         <div className="pa-chips">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
-      </section>
+      </section>}
       <footer className="pa-foot">
-        <button onClick={() => os.open(`project:${next.slug}`)}>Next project: {next.name} →</button>
         <button onClick={() => os.open("mail")}>Ask me about this project</button>
       </footer>
     </article>

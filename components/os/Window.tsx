@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { projects } from "@/content/site";
 import { getApp } from "@/lib/apps";
 import { useOS, type Win } from "./store";
 import { AppContent } from "@/components/apps/registry";
@@ -13,7 +14,7 @@ export function Window({ win }: { win: Win }) {
   const drag = useRef<{ sx: number; sy: number; ox: number; oy: number } | null>(null);
   const size = useRef<{ sx: number; sy: number; ow: number; oh: number } | null>(null);
   const front = os.front === win.id;
-  const dark = DARK.has(win.id) || win.id === "project:project-gamma";
+  const dark = DARK.has(win.id) || projects.find((p) => `project:${p.slug}` === win.id)?.theme.style === "terminal";
 
   const style: React.CSSProperties = win.maximized
     ? { left: 0, top: 30, width: "100%", height: "calc(100% - 30px - 86px)", zIndex: win.z }

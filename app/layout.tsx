@@ -38,7 +38,7 @@ const personLd = {
   url: site.url,
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: site.location },
-  sameAs: [accounts.linkedin, accounts.githubUrl, accounts.leetcodeUrl, accounts.fifth.url],
+  sameAs: [accounts.linkedin, accounts.githubUrl],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

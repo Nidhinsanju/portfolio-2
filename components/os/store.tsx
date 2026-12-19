@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useReducer } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from "react";
 import { getApp, type AppId } from "@/lib/apps";
 
 export type Win = {
@@ -14,7 +14,7 @@ export type Win = {
   maximized: boolean;
 };
 
-type State = { wins: Win[]; top: number; front: AppId | null; spotlight: boolean };
+type State = { wins: Win[]; top: number; front: AppId | null; spotlight: boolean; /** Folder open in the Projects window (null = all folders). */ folder: string | null };
 
 type Action =
   | { t: "open"; id: AppId; vw: number; vh: number }
@@ -24,7 +24,9 @@ type Action =
   | { t: "maximize"; id: AppId }
   | { t: "move"; id: AppId; x: number; y: number }
   | { t: "resize"; id: AppId; w: number; h: number }
-  | { t: "spotlight"; on: boolean };
+  | { t: "spotlight"; on: boolean }
+  | { t: "folder"; id: string | null }
+  | { t: "fit"; vw: number; vh: number };
 
 function place(id: AppId, count: number, vw: number, vh: number) {
   const meta = getApp(id);
@@ -69,6 +71,19 @@ function reducer(s: State, a: Action): State {
       return { ...s, wins: s.wins.map((w) => (w.id === a.id ? { ...w, w: a.w, h: a.h } : w)) };
     case "spotlight":
       return { ...s, spotlight: a.on };
+    case "folder":
+      return s.folder === a.id ? s : { ...s, folder: a.id };
+    case "fit": {
+      // Keep every window inside the visible screen (first load and window resizes).
+      const wins = s.wins.map((w) => {
+        const nw = Math.min(w.w, a.vw - 20);
+        const nh = Math.min(w.h, a.vh - 120);
+        const x = Math.max(10, Math.min(w.x, a.vw - nw - 10));
+        const y = Math.max(34, Math.min(w.y, a.vh - nh - 90));
+        return nw === w.w && nh === w.h && x === w.x && y === w.y ? w : { ...w, w: nw, h: nh, x, y };
+      });
+      return wins.every((w, i) => w === s.wins[i]) ? s : { ...s, wins };
+    }
   }
 }
 
@@ -81,6 +96,10 @@ type OS = State & {
   move: (id: AppId, x: number, y: number) => void;
   resize: (id: AppId, w: number, h: number) => void;
   setSpotlight: (on: boolean) => void;
+  /** Show a folder in the Projects window without opening it. */
+  setFolder: (id: string | null) => void;
+  /** Open the Projects window at a folder (desktop folders, phone folders). */
+  openFolder: (id: string | null) => void;
 };
 
 const Ctx = createContext<OS | null>(null);
@@ -88,7 +107,7 @@ const Ctx = createContext<OS | null>(null);
 export function OSProvider({ initial, children }: { initial: AppId[]; children: React.ReactNode }) {
   const [s, dispatch] = useReducer(reducer, undefined, () => {
     // Server render: open the routed app at a fixed, sensible size.
-    let st: State = { wins: [], top: 1, front: null, spotlight: false };
+    let st: State = { wins: [], top: 1, front: null, spotlight: false, folder: null };
     for (const id of initial) st = reducer(st, { t: "open", id, vw: 1440, vh: 900 });
     return st;
   });
@@ -97,6 +116,13 @@ export function OSProvider({ initial, children }: { initial: AppId[]; children: 
     const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
     const vh = typeof window !== "undefined" ? window.innerHeight : 900;
     dispatch({ t: "open", id, vw, vh });
+  }, []);
+
+  useEffect(() => {
+    const fit = () => dispatch({ t: "fit", vw: window.innerWidth, vh: window.innerHeight });
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
   }, []);
 
   const api = useMemo<OS>(
@@ -110,6 +136,11 @@ export function OSProvider({ initial, children }: { initial: AppId[]; children: 
       move: (id, x, y) => dispatch({ t: "move", id, x, y }),
       resize: (id, w, h) => dispatch({ t: "resize", id, w, h }),
       setSpotlight: (on) => dispatch({ t: "spotlight", on }),
+      setFolder: (id) => dispatch({ t: "folder", id }),
+      openFolder: (id) => {
+        dispatch({ t: "folder", id });
+        open("finder");
+      },
     }),
     [s, open],
   );

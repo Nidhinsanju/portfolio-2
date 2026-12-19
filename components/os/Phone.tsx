@@ -1,7 +1,8 @@
 "use client";
 
 import { apps, getApp } from "@/lib/apps";
-import { site } from "@/content/site";
+import { Wallpaper } from "./Wallpaper";
+import { site, groups, projectsIn } from "@/content/site";
 import { useOS } from "./store";
 import { AppIcon } from "./AppIcon";
 import { AppContent } from "@/components/apps/registry";
@@ -21,12 +22,13 @@ export function Phone() {
   const date = useClock({ weekday: "long", day: "numeric", month: "long" });
   const front = os.front ? os.wins.find((w) => w.id === os.front && !w.minimized) : null;
   const meta = front ? getApp(front.id) : null;
-  const grid = apps.filter((a) => !DOCK.includes(a.id));
+  const grid = apps.filter((a) => !DOCK.includes(a.id) && !a.id.startsWith("project:"));
 
   const home = () => os.wins.forEach((w) => os.minimize(w.id));
 
   return (
     <div className="phone wall">
+      <Wallpaper />
       <main className="ph-home" aria-hidden={!!front}>
         <div className="ph-widget glass">
           <div className="ph-time" suppressHydrationWarning>{time}</div>
@@ -43,6 +45,14 @@ export function Phone() {
             <button key={a.id} className="ph-app" onClick={() => os.open(a.id)}>
               <AppIcon id={a.id} size={60} />
               <span>{a.title}</span>
+            </button>
+          ))}
+          {groups.map((g) => (
+            <button key={g.id} className="ph-app" onClick={() => os.openFolder(g.id)}>
+              <span className={`ph-folder ${g.kind}`}>
+                {projectsIn(g.id).slice(0, 4).map((p) => <AppIcon key={p.slug} id={`project:${p.slug}`} size={20} />)}
+              </span>
+              <span>{g.name}</span>
             </button>
           ))}
         </div>

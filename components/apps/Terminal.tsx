@@ -38,7 +38,7 @@ export default function Terminal() {
     else if (c === "ls") out.push({ t: projects.map((p) => p.slug).join("   ") });
     else if (c === "skills") out.push({ t: linkedin.skills.join(" · ") });
     else if (c === "socials") {
-      out.push({ t: `github    ${accounts.githubUrl}` }, { t: `linkedin  ${accounts.linkedin}` }, { t: `leetcode  ${accounts.leetcodeUrl}` });
+      out.push({ t: `github    ${accounts.githubUrl}` }, { t: `linkedin  ${accounts.linkedin}` });
     } else if (c === "contact" || c === "sudo hire me") {
       out.push({ t: c === "sudo hire me" ? "[sudo] permission granted. Opening Mail…" : "Opening Mail…", c: "ok" });
       later(() => os.open("mail"));

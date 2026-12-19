@@ -75,6 +75,18 @@ export function AppIcon({ id, size = 54 }: { id: AppId; size?: number }) {
       return (
         <span style={{ ...box, background: "#f5f5f7", color: "#d93025", fontWeight: 800, fontSize: 15 * s }}>CV</span>
       );
+    case "studio":
+      return (
+        <span style={{ ...box, background: "linear-gradient(160deg,#f7f3ea,#d9d2c3)" }}>
+          <svg width={40 * s} height={40 * s} viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="5" y="9" width="30" height="22" rx="4" fill="#2b2b2e" />
+            <rect x="7" y="11" width="26" height="12" rx="2" fill="#3a3a3f" />
+            <path d="M9 27h14" stroke="#77777f" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="30" cy="27" r="1.8" fill="#ff7a45" />
+            <path d="M10 15h20M10 19h12" stroke="#55555c" strokeWidth="1.4" strokeLinecap="round" />
+          </svg>
+        </span>
+      );
     case "spotlight":
       return (
         <span style={{ ...box, background: "#8e8e93" }}>
@@ -94,4 +106,33 @@ export function AppIcon({ id, size = 54 }: { id: AppId; size?: number }) {
       );
     }
   }
+}
+
+/**
+ * Folder icons. Company folders are classic blue with a briefcase mark;
+ * the Personal Lab folder is violet with a flask, so work and experiments
+ * never look alike.
+ */
+export function FolderIcon({ kind, size = 64 }: { kind: "work" | "personal"; size?: number }) {
+  const work = kind === "work";
+  const back = work ? "#4aa3ff" : "#9b7bff";
+  const front = work ? "#76bbff" : "#b9a2ff";
+  const mark = work ? "#2f7fd6" : "#7656e0";
+  return (
+    <svg width={size} height={size * 0.8} viewBox="0 0 80 64" aria-hidden="true" style={{ flex: "none", filter: "drop-shadow(0 2px 4px rgba(0,0,0,.25))" }}>
+      <path d="M4 12a6 6 0 0 1 6-6h20l6 6h34a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill={back} />
+      <rect x="4" y="19" width="72" height="41" rx="6" fill={front} />
+      {work ? (
+        <g fill="none" stroke={mark} strokeWidth="2.6" strokeLinejoin="round" opacity=".85">
+          <rect x="29" y="32" width="22" height="16" rx="2.5" />
+          <path d="M35 32v-3h10v3M29 39h22" />
+        </g>
+      ) : (
+        <g fill="none" stroke={mark} strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" opacity=".85">
+          <path d="M36 28v8l-7 11a2 2 0 0 0 2 3h18a2 2 0 0 0 2-3l-7-11v-8M34 28h12" />
+          <path d="M32 43h16" />
+        </g>
+      )}
+    </svg>
+  );
 }
